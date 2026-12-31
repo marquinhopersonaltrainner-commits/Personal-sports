@@ -1270,7 +1270,6 @@ const GEM = [
   [/^triceps (na )?(polia|pulley|cabo)?( alta)? ?(com )?corda|^triceps corda/, "+triceps-corda"],
   [/^rosca martelo( com halteres)?$/, "+rosca-martelo"],
   [/^supino (reto )?(com )?halteres? (em |com )?pegada neutra/, "supino-halteres-neutra"],
-  [/^dead ?bug/, "dead-bug"],
   [/^extensao de quadril (no cabo|na polia)/, "+extensao-quadril-cabo"],
   [/^flexora em pe/, "+flexora-em-pe"],
   [/^supino (reto )?(no |na )?(maquina )?smith/, "+supino-smith"],
@@ -1327,7 +1326,7 @@ function gemBloco(ex){
     : g[0] === "+" && GEM_VID.has(g.slice(1)) ? `<div class="gemfig gemvid"><video src="../gem/anim/${g.slice(1)}.mp4" poster="../gem/${g.slice(1)}_a.jpg" autoplay loop muted playsinline preload="auto" aria-label="${a}: movimento"></video></div>`
     : g[0] === "+" ? `<div class="gemfig gempar"><img src="../gem/${g.slice(1)}_a.jpg" alt="${a}: início"><img class="fim" src="../gem/${g.slice(1)}_b.jpg" alt="${a}: fim" ${dl}></div>`
     : `<div class="gemfig"><img src="../gem/${g}.jpg" alt="${a}"></div>`;
-  return `<div class="figwrap">${fig}<div class="figleg">${lg ? `<span><i class="sw m"></i>Trabalha: <b>${esc(lg.p)}</b></span>${lg.s ? `<span><i class="sw s3"></i>Ajudam: ${esc(lg.s)}</span>` : ""}` : ""}</div>${atlasBloco(pat, key, ex)}</div>`;
+  return `<div class="figwrap">${fig}<div class="figleg">${lg ? `<span><i class="sw m"></i>Trabalha: <b>${esc(lg.p)}</b></span>${lg.s ? `<span><i class="sw s3"></i>Ajudam: ${esc(lg.s)}</span>` : ""}` : ""}</div></div>`;
 }
 /* ===== v3 (03/11/2026): empurrar e puxar revisados com o Marquinho.
    Puxada: a barra desce até o alto do peito, cotovelos descem ao lado das costelas (NASM). Supino: pegada aberta (~1,5–2× a largura dos ombros),
